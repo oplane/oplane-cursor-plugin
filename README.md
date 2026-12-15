@@ -10,6 +10,7 @@ This plugin connects Cursor to [Oplane](https://www.oplane.com), giving you:
 - **PR review**: analyze pull requests for security implications
 - **Implementation assessment**: check if security requirements are properly implemented
 - **Severity grading**: grade each requirement's severity from its impact and reachability, with a rationale
+- **Incident check**: check whether your project is impacted by a known security incident, such as a CVE or a supply-chain compromise, without sending your code to Oplane
 
 Results are saved to Oplane and visible in the [Gravity web interface](https://gravity.oplane.io).
 
@@ -45,6 +46,16 @@ Type `/analyze-pr` in the Agent chat, and add context about the change:
 ```
 /analyze-pr PR #123 adds OAuth login flow
 ```
+
+### Check whether you are impacted by an incident
+
+Ask the agent in your own words, naming the incident by its CVE, GHSA identifier or name, or type `/check-incident-impact`:
+
+```
+Am I impacted by CVE-2026-1234? Check this repository and tell me what to fix.
+```
+
+The agent reads what to look for from Oplane and checks your local files, uncommitted changes included.
 
 ### Security agent
 
@@ -82,6 +93,10 @@ When you run an analysis, your agent sends Oplane:
 - the severity it grades for each security requirement, with the impact, reachability and
   note behind it
 - the assessment it records for each security requirement, with file and line references
+
+When you ask whether your project is impacted by a security incident, your agent sends Oplane
+only the incident you name, such as its CVE. It matches the incident's rules against your files
+on your machine, and sends nothing from your repository.
 
 The plugin sends nothing to any other service. It has no hooks or scripts that run on your
 machine: the skills and the agent are instructions your agent follows. Oplane stores the
