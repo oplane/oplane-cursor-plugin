@@ -84,7 +84,7 @@ full list, see the [MCP tool reference](https://www.oplane.com/docs/reference/mc
 
 ## What the plugin sends
 
-The plugin connects your agent to Oplane's MCP server at `https://gravity.oplane.io/mcp/`.
+The plugin connects your agent to Oplane's MCP server at `https://mcp.oplane.com/`.
 When you run an analysis, your agent sends Oplane:
 
 - titles and descriptions of the code or change it is threat modeling, which can include
